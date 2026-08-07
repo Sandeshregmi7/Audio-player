@@ -1,0 +1,14 @@
+# Build output
+build/
+build2/
+out/
+
+# IDE (keep .vscode/tasks.json and launch.json)
+.vscode/.browse.VC.db
+.vscode/.browse.VC.opendb
+.vscode/ipch/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
