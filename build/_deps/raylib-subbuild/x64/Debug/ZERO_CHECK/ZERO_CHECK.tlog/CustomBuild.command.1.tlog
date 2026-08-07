@@ -1,0 +1,10 @@
+^C:\AUDIO-PLAYER\BUILD\_DEPS\RAYLIB-SUBBUILD\CMAKEFILES\8BE8445A834002DF7304960A78A1226B\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Audio-Player/build/_deps/raylib-subbuild -BC:/Audio-Player/build/_deps/raylib-subbuild --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Audio-Player/build/_deps/raylib-subbuild/raylib-populate.slnx
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

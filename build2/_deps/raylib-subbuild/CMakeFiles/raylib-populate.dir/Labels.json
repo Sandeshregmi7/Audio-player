@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/raylib-populate"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/adc96b3ac22ca2a3b5177a7ae54875b0/raylib-populate.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/96c2a33fdbeea7a5ace74ce3c00c40f6/raylib-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/77c1317222c1991bcedee17874c2e2cd/raylib-populate-build.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/77c1317222c1991bcedee17874c2e2cd/raylib-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/77c1317222c1991bcedee17874c2e2cd/raylib-populate-download.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/77c1317222c1991bcedee17874c2e2cd/raylib-populate-install.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/77c1317222c1991bcedee17874c2e2cd/raylib-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/77c1317222c1991bcedee17874c2e2cd/raylib-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/77c1317222c1991bcedee17874c2e2cd/raylib-populate-test.rule"
+		},
+		{
+			"file" : "C:/Audio-Player/build2/_deps/raylib-subbuild/CMakeFiles/77c1317222c1991bcedee17874c2e2cd/raylib-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"raylib-populate"
+		],
+		"name" : "raylib-populate"
+	}
+}
