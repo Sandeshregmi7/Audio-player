@@ -5,7 +5,7 @@ int main() {
 	AudioPlayer player;
 	(void)player;
 
-	InitWindow(800, 450, "Audio Player");
+	InitWindow(2000, 1000, "Audio Player");
 	SetTargetFPS(60);
 
 	while (!WindowShouldClose()) {
