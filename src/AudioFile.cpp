@@ -1,15 +1,22 @@
-#include "../include/AudioFile.h"
 
-#include <utility>
+#include "AudioFile.h"
 
-AudioFile::AudioFile(std::string path)
-	: path(std::move(path)) {
+AudioFile::AudioFile(const std::string& path) {
+    this->path = path;
+
+    // Extract filename from full path
+    std::size_t pos = path.find_last_of("/\\");
+    if (pos != std::string::npos) {
+        this->name = path.substr(pos + 1);
+    } else {
+        this->name = path;
+    }
 }
 
-void AudioFile::SetPath(std::string newPath) {
-	path = std::move(newPath);
+std::string AudioFile::getPath() const {
+    return path;
 }
 
-const std::string& AudioFile::GetPath() const {
-	return path;
+std::string AudioFile::getName() const {
+    return name;
 }

@@ -1,31 +1,11 @@
-#include "../include/AudioPlayer.h"
-
-#if defined(AUDIO_PLAYER_HAS_RAYLIB) && AUDIO_PLAYER_HAS_RAYLIB && __has_include("raylib.h")
-#include "raylib.h"
-#endif
-
 #include <iostream>
+#include "AudioFile.h"
 
-int main()
- {
-	AudioPlayer player;
-	(void)player;
+int main() {
+    AudioFile song("C:/Music/test.mp3");
 
-#if defined(AUDIO_PLAYER_HAS_RAYLIB) && AUDIO_PLAYER_HAS_RAYLIB
-	InitWindow(2000, 1000, "Audio Player");
-	SetTargetFPS(60);
+    std::cout << "Path: " << song.getPath() << std::endl;
+    std::cout << "Name: " << song.getName() << std::endl;
 
-	while (!WindowShouldClose()) {
-		BeginDrawing();
-		ClearBackground(RAYWHITE);
-		DrawText("Audio Player", 20, 20, 24, DARKGRAY);
-		DrawText("Project skeleton is ready.", 20, 55, 18, GRAY);
-		EndDrawing();
-	}
-
-	CloseWindow();
-#else
-	std::cout << "Audio Player skeleton is ready." << std::endl;
-#endif
-	return 0;
+    return 0;
 }

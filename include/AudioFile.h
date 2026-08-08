@@ -2,14 +2,16 @@
 
 #include <string>
 
+// Represents a single audio track
 class AudioFile {
-public:
-	AudioFile() = default;
-	explicit AudioFile(std::string path);
-
-	void SetPath(std::string path);
-	const std::string& GetPath() const;
-
 private:
-	std::string path;
+    std::string path;
+    std::string name;
+
+public:
+    AudioFile() = default;
+    AudioFile(const std::string& path);
+
+    std::string getPath() const;
+    std::string getName() const;
 };
