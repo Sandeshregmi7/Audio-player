@@ -1,4 +1,4 @@
-#include "Playlist.h"
+#include "../include/Playlist.h"
 
 void Playlist::AddTrack(const AudioFile& track) {
 	tracks.push_back(track);

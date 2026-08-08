@@ -1,4 +1,4 @@
-#include "Equalizer.h"
+#include "../include/Equalizer.h"
 
 void Equalizer::SetBand(int bandIndex, float value) {
 	if (bandIndex < 0 || bandIndex >= static_cast<int>(bands.size())) {

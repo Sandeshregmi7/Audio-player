@@ -1,10 +1,17 @@
-#include "AudioPlayer.h"
-#include "raylib.h"
+#include "../include/AudioPlayer.h"
 
-int main() {
+#if defined(AUDIO_PLAYER_HAS_RAYLIB) && AUDIO_PLAYER_HAS_RAYLIB && __has_include("raylib.h")
+#include "raylib.h"
+#endif
+
+#include <iostream>
+
+int main()
+ {
 	AudioPlayer player;
 	(void)player;
 
+#if defined(AUDIO_PLAYER_HAS_RAYLIB) && AUDIO_PLAYER_HAS_RAYLIB
 	InitWindow(2000, 1000, "Audio Player");
 	SetTargetFPS(60);
 
@@ -17,5 +24,8 @@ int main() {
 	}
 
 	CloseWindow();
+#else
+	std::cout << "Audio Player skeleton is ready." << std::endl;
+#endif
 	return 0;
 }
