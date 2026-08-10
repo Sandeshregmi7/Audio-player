@@ -1,9 +1,8 @@
 #include <iostream>
 #include <string>
+#include <filesystem> // Native C++17 header (works out of the box on GCC 16)
 
-
-#include <C:/MinGW/filesystem.hpp>
-namespace fs = ghc::filesystem;
+namespace fs = std::filesystem;
 
 #include "AudioFile.h"
 #include "Playlist.h"
@@ -14,9 +13,9 @@ int main() {
     std::cout << "========================================\n\n";
 
     // ------------------------------------------------------------------
-    // TEST 1: Filesystem Header Integration (ghc::filesystem)
+    // TEST 1: Native C++17 std::filesystem Integration
     // ------------------------------------------------------------------
-    std::cout << "[1] Testing Filesystem Header Parsing\n";
+    std::cout << "[1] Testing Native <filesystem> Parsing\n";
     fs::path samplePath("C:/Music/Rock/BohemianRhapsody.mp3");
     std::cout << "    Raw Path:  " << samplePath.string() << "\n";
     std::cout << "    Filename:  " << samplePath.filename().string() << "\n";
