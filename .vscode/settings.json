@@ -1,3 +1,9 @@
 {
-    "C_Cpp.dimInactiveRegions": false
+    "C_Cpp.dimInactiveRegions": false,
+    "code-runner.fileDirectoryAsCwd": false,
+    "code-runner.runInTerminal": true,
+    "code-runner.clearPreviousOutput": true,
+    "code-runner.executorMap": {
+        "cpp": "cd C:\\Users\\Acer\\Desktop\\Audio-player; g++ -std=c++17 -I include src/main.cpp src/AudioFile.cpp src/Playlist.cpp -o AudioPlayer.exe; .\\AudioPlayer.exe"
+    }
 }

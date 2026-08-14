@@ -35,6 +35,9 @@ add_executable(AudioPlayer
     src/Playlist.cpp
     src/Equalizer.cpp
     src/GUI.cpp
+    src/AudioDecoder.cpp
+    src/MP3Decoder.cpp
+    src/WAVDecoder.cpp
 )
 
 target_include_directories(AudioPlayer PRIVATE include)
