@@ -1,3 +1,5 @@
+#pragma once
+
 #include<vector>
 #include<string>
 #include "AudioFile.h"
@@ -20,6 +22,6 @@ const AudioFile* getTrack(std::size_t index) const;
 
 bool nextTrack();
 bool previousTrack();
-
+void setCurrentIndex(std::size_t index);
 
 };

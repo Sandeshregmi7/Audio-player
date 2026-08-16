@@ -1,25 +1,24 @@
 #include "Playlist.h"
-Playlist::Playlist():currentIndex(0){}
+
+Playlist::Playlist() : currentIndex(0) {}
 
 void Playlist::addTrack(const AudioFile& file) {
     tracks.push_back(file);
 }
 
 bool Playlist::removeTrack(std::size_t index) {
-    
     if (index >= tracks.size()) {
-        return false; 
+        return false;
     }
 
     tracks.erase(tracks.begin() + index);
 
     if (tracks.empty()) {
-        currentIndex = 0; 
-    } 
-    else if (currentIndex >= tracks.size()) {
-        currentIndex = tracks.size() - 1; 
+        currentIndex = 0;
+    } else if (currentIndex >= tracks.size()) {
+        currentIndex = tracks.size() - 1;
     }
- return true;
+    return true;
 }
 
 void Playlist::clear() {
@@ -41,14 +40,14 @@ std::size_t Playlist::getCurrentIndex() const {
 
 const AudioFile* Playlist::getCurrentTrack() const {
     if (tracks.empty() || currentIndex >= tracks.size()) {
-        return nullptr; 
+        return nullptr;
     }
     return &tracks[currentIndex];
 }
 
 const AudioFile* Playlist::getTrack(std::size_t index) const {
     if (index >= tracks.size()) {
-        return nullptr; 
+        return nullptr;
     }
     return &tracks[index];
 }
@@ -69,9 +68,19 @@ bool Playlist::previousTrack() {
 
     if (currentIndex == 0) {
         currentIndex = tracks.size() - 1;
-    }
-    else {
+    } else {
         currentIndex--;
     }
     return true;
+}
+
+void Playlist::setCurrentIndex(std::size_t index) {
+    if (tracks.empty()) {
+        currentIndex = 0;
+        return;
+    }
+    if (index >= tracks.size()) {
+        index = tracks.size() - 1;
+    }
+    currentIndex = index;
 }

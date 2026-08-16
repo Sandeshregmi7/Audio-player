@@ -2,21 +2,34 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "CMake: Configure",
             "type": "shell",
-            "label": "C/C++: gcc.exe build active file",
-            "command": "powershell.exe",
+            "command": "cmake",
             "args": [
-                "-Command",
-                "cd C:\\Users\\Acer\\Desktop\\Audio-player; g++ -std=c++17 -I include src/main.cpp src/AudioFile.cpp src/Playlist.cpp -o AudioPlayer.exe; .\\AudioPlayer.exe"
+                "-S", "C:/Audio-Player",
+                "-B", "C:/Audio-Player/build",
+                "-G", "MinGW Makefiles",
+                "-DCMAKE_BUILD_TYPE=Debug"
             ],
-            "problemMatcher": [
-                "$gcc"
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "C:/Audio-Player/build",
+                "--parallel"
             ],
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Runs exact PowerShell build and run command"
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "dependsOn": "CMake: Configure"
         }
     ]
 }

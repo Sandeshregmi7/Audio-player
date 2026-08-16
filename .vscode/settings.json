@@ -4,6 +4,6 @@
     "code-runner.runInTerminal": true,
     "code-runner.clearPreviousOutput": true,
     "code-runner.executorMap": {
-        "cpp": "cd C:\\Users\\Acer\\Desktop\\Audio-player; g++ -std=c++17 -I include src/main.cpp src/AudioFile.cpp src/Playlist.cpp -o AudioPlayer.exe; .\\AudioPlayer.exe"
+        "cpp": "cmake --build C:/Audio-Player/build --parallel; C:/Audio-Player/build/AudioPlayer.exe"
     }
 }

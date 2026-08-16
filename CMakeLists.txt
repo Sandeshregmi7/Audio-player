@@ -38,6 +38,7 @@ add_executable(AudioPlayer
     src/AudioDecoder.cpp
     src/MP3Decoder.cpp
     src/WAVDecoder.cpp
+    src/Win32Dialogs.cpp
 )
 
 target_include_directories(AudioPlayer PRIVATE include)
@@ -47,4 +48,8 @@ if(USE_RAYLIB AND TARGET raylib)
     target_link_libraries(AudioPlayer PRIVATE raylib)
 else()
     target_compile_definitions(AudioPlayer PRIVATE AUDIO_PLAYER_HAS_RAYLIB=0)
+endif()
+
+if(WIN32)
+    target_link_libraries(AudioPlayer PRIVATE ole32 uuid shell32)
 endif()
