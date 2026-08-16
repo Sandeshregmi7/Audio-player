@@ -278,7 +278,7 @@ void GUI::drawNowPlaying(AudioPlayer& player) {
     if (cur) {
         DrawText(fitText(cur->getName().c_str(), SW - x - 24, 26).c_str(), x, 44, 26, TEXT);
 
-        const AudioDecoder* dec = player.getDecoder().get();
+        const AudioDecoder* dec = player.getDecoder();
         if (dec) {
             DrawText(TextFormat("%s  |  %d Hz  |  %d ch  |  %.1f s",
                                 formatName(dec->getFormat()),

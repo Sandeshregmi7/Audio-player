@@ -1,6 +1,5 @@
 #pragma once
 
-#include <memory>
 #include <string>
 
 enum class AudioFormat {
@@ -19,6 +18,4 @@ public:
     virtual int getChannels() const = 0;
     virtual AudioFormat getFormat() const = 0;
     virtual std::string getLastError() const = 0;
-
-    static std::unique_ptr<AudioDecoder> create(const std::string& filePath);
 };

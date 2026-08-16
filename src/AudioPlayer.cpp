@@ -1,15 +1,35 @@
 #include "AudioPlayer.h"
 
-#include <algorithm>
-#include <cctype>
 #include <filesystem>
 
+#include "MP3Decoder.h"
+#include "WAVDecoder.h"
+
+namespace {
+
+std::string toLower(const std::string& text) {
+    std::string result = text;
+    for (int i = 0; i < (int)result.size(); i++) {
+        if (result[i] >= 'A' && result[i] <= 'Z') result[i] += 32;
+    }
+    return result;
+}
+
+std::string getExtension(const std::string& path) {
+    std::size_t pos = path.find_last_of('.');
+    if (pos == std::string::npos) return "";
+    return toLower(path.substr(pos));
+}
+
+}  // namespace
+
 bool AudioPlayer::isAudioFile(const std::string& path) const {
-    static const std::vector<std::string> supported = { ".mp3", ".wav", ".ogg", ".flac" };
-    std::string ext = std::filesystem::path(path).extension().string();
-    std::transform(ext.begin(), ext.end(), ext.begin(),
-                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-    return std::find(supported.begin(), supported.end(), ext) != supported.end();
+    std::string ext = getExtension(path);
+    return ext == ".mp3" || ext == ".wav" || ext == ".ogg" || ext == ".flac";
+}
+
+AudioPlayer::~AudioPlayer() {
+    delete decoder;
 }
 
 bool AudioPlayer::initialize() {
@@ -55,7 +75,14 @@ void AudioPlayer::playIndex(int index) {
 
     playlist.setCurrentIndex(static_cast<std::size_t>(index));
     selectedIndex = index;
-    decoder = AudioDecoder::create(track->getPath());
+
+    delete decoder;
+    decoder = nullptr;
+
+    std::string ext = getExtension(track->getPath());
+    if (ext == ".wav") decoder = new WAVDecoder();
+    else if (ext == ".mp3") decoder = new MP3Decoder();
+
     if (decoder) decoder->load(track->getPath());
     if (engine.loadTrack(track->getPath())) engine.play();
 }
@@ -76,7 +103,8 @@ bool AudioPlayer::removeSelected() {
     if (wasCurrent) {
         engine.stop();
         engine.unload();
-        decoder.reset();
+        delete decoder;
+        decoder = nullptr;
     }
 
     int count = static_cast<int>(playlist.getTrackCount());

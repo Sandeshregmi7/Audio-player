@@ -1,6 +1,5 @@
 #pragma once
 
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -14,13 +13,15 @@ private:
     Playlist playlist;
     AudioEngine engine;
     Equalizer equalizer;
-    std::unique_ptr<AudioDecoder> decoder;
+    AudioDecoder* decoder = nullptr;
     int selectedIndex = -1;
     bool autoAdvance = true;
 
     bool isAudioFile(const std::string& path) const;
 
 public:
+    ~AudioPlayer();
+
     bool initialize();
     void shutdown();
 
@@ -55,5 +56,5 @@ public:
 
     AudioEngine& getEngine() { return engine; }
     Equalizer& getEqualizer() { return equalizer; }
-    const std::unique_ptr<AudioDecoder>& getDecoder() const { return decoder; }
+    const AudioDecoder* getDecoder() const { return decoder; }
 };
