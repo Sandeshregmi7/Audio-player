@@ -1,5 +1,4 @@
 #include "GUI.h"
-#include "Win32Dialogs.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -117,6 +116,8 @@ void GUI::run(AudioPlayer& player) {
     double lastClickTime = 0.0;
     int lastClickIndex = -1;
     bool showEq = false;
+    std::string folderInput;
+    bool folderFocused = false;
 
     while (!WindowShouldClose()) {
         if (IsFileDropped()) {
@@ -149,7 +150,7 @@ void GUI::run(AudioPlayer& player) {
 
         BeginDrawing();
         ClearBackground(BG);
-        drawPlaylist(player, scroll, lastClickTime, lastClickIndex);
+        drawPlaylist(player, scroll, lastClickTime, lastClickIndex, folderInput, folderFocused);
         drawNowPlaying(player);
         drawControls(player, showEq);
         EndDrawing();
@@ -158,7 +159,8 @@ void GUI::run(AudioPlayer& player) {
     CloseWindow();
 }
 
-void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime, int& lastClickIndex) {
+void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime, int& lastClickIndex,
+                       std::string& folderInput, bool& folderFocused) {
     Rectangle side = {0, 0, static_cast<float>(SIDEBAR_W), static_cast<float>(SH)};
     DrawRectangleRec(side, PANEL);
     DrawRectangleLinesEx(side, 1, BORDER);
@@ -167,25 +169,37 @@ void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime
     DrawText(TextFormat("%d tracks", player.getPlaylist().getTrackCount()),
              SIDEBAR_W - 100, 16, 14, MUTED);
 
-    Rectangle addBtn = {10, 42, static_cast<float>((SIDEBAR_W - 30) / 2), 30};
-    Rectangle addFolderBtn = {addBtn.x + addBtn.width + 10, 42, addBtn.width, 30};
+    Rectangle folderBox = {10, 42, static_cast<float>(SIDEBAR_W - 20), 30};
+    DrawRectangleRec(folderBox, folderFocused ? SEL : TRACK);
+    DrawRectangleLinesEx(folderBox, 1, BORDER);
+    DrawText(fitText(folderInput.empty() ? "Type folder path..." : folderInput.c_str(),
+                     static_cast<int>(folderBox.width - 16), 14).c_str(),
+             static_cast<int>(folderBox.x) + 8, static_cast<int>(folderBox.y) + 8, 14,
+             folderInput.empty() ? MUTED : TEXT);
 
-#ifdef _WIN32
-    if (drawButton(addBtn, "Add Files")) {
-        std::vector<std::string> files = pickAudioFiles();
-        if (!files.empty()) player.addFiles(files);
+    if (mouseIn(folderBox) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+        folderFocused = true;
+    } else if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+        folderFocused = false;
     }
-    if (drawButton(addFolderBtn, "Add Folder")) {
-        std::string folder = pickFolder();
-        if (!folder.empty()) player.addPath(folder);
-    }
-#else
-    drawButton(addBtn, "Drag & Drop", false);
-    drawButton(addFolderBtn, "Files", false);
-#endif
 
-    Rectangle removeBtn = {10, 78, static_cast<float>((SIDEBAR_W - 30) / 2), 26};
-    Rectangle clearBtn = {removeBtn.x + removeBtn.width + 10, 78, removeBtn.width, 26};
+    if (folderFocused) {
+        int c = GetCharPressed();
+        while (c > 0) {
+            if (c >= 32 && c <= 126) folderInput.push_back(static_cast<char>(c));
+            c = GetCharPressed();
+        }
+        if (IsKeyPressed(KEY_BACKSPACE) && !folderInput.empty()) folderInput.pop_back();
+    }
+
+    Rectangle loadBtn = {10, 80, static_cast<float>(SIDEBAR_W - 20), 26};
+    if (drawButton(loadBtn, "Load Folder", !folderInput.empty())) {
+        player.addPath(folderInput);
+        folderInput.clear();
+    }
+
+    Rectangle removeBtn = {10, 114, static_cast<float>((SIDEBAR_W - 30) / 2), 26};
+    Rectangle clearBtn = {removeBtn.x + removeBtn.width + 10, 114, removeBtn.width, 26};
     if (drawButton(removeBtn, "Remove", player.getSelectedIndex() >= 0)) {
         player.removeSelected();
     }
@@ -197,7 +211,7 @@ void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime
     }
 
     const int rowH = 26;
-    const int top = 112;
+    const int top = 148;
     const int bottom = SH - 8;
     const int count = static_cast<int>(player.getPlaylist().getTrackCount());
 
@@ -277,7 +291,7 @@ void GUI::drawNowPlaying(AudioPlayer& player) {
         }
         DrawText(fitText(cur->getPath().c_str(), SW - x - 24, 13).c_str(), x, 100, 13, MUTED);
     } else {
-        DrawText("No track loaded. Use Add Files / Add Folder or drag & drop music here.",
+        DrawText("No track loaded. Type a folder path or drag & drop music here.",
                  x, 44, 18, TEXT);
         DrawText("Shortcuts: Space=Play/Pause  Left/Right=Prev/Next  E=Equalizer  +/-=Volume  S=Stop",
                  x, 120, 13, MUTED);

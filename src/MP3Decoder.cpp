@@ -11,13 +11,9 @@ struct Mp3Header {
     int layer = 3;
     int bitrateIndex = 0;
     int sampleRateIndex = 0;
-    int padding = 0;
-    int channelMode = 0;
     int bitrateKbps = 0;
     int sampleRate = 0;
     int channels = 2;
-    int samplesPerFrame = 1152;
-    int frameLengthBytes = 0;
 };
 
 bool parseHeader(const unsigned char b[4], Mp3Header& h) {
@@ -31,8 +27,6 @@ bool parseHeader(const unsigned char b[4], Mp3Header& h) {
     h.layer = (layerBits == 3) ? 3 : (layerBits == 2) ? 2 : 1;
     h.bitrateIndex = (b[2] >> 4) & 0x0F;
     h.sampleRateIndex = (b[2] >> 2) & 0x03;
-    h.padding = (b[2] >> 1) & 0x01;
-    h.channelMode = (b[3] >> 6) & 0x03;
 
     if (h.bitrateIndex == 0 || h.bitrateIndex == 15) return false;
     if (h.sampleRateIndex == 3) return false;
@@ -60,17 +54,8 @@ bool parseHeader(const unsigned char b[4], Mp3Header& h) {
         h.bitrateKbps = (h.layer == 1) ? bitrateV2L1[h.bitrateIndex] : bitrateV2L23[h.bitrateIndex];
     }
 
-    h.channels = (h.channelMode == 3) ? 1 : 2;
-    h.samplesPerFrame = (h.layer == 1) ? 384 : (h.layer == 2) ? 1152 : (h.version == 3 ? 1152 : 576);
-
-    if (h.layer == 1) {
-        h.frameLengthBytes = (12 * h.bitrateKbps * 1000 / h.sampleRate + h.padding) * 4;
-    } else {
-        int coeff = (h.layer == 2) ? 144 : (h.version == 3 ? 144 : 72);
-        h.frameLengthBytes = coeff * h.bitrateKbps * 1000 / h.sampleRate + h.padding;
-    }
-
-    return h.frameLengthBytes > 0;
+    h.channels = ((b[3] >> 6) & 0x03) == 3 ? 1 : 2;
+    return true;
 }
 
 long long id3v2TagSize(std::ifstream& in) {
@@ -142,21 +127,9 @@ bool MP3Decoder::load(const std::string& filePath) {
     channels = first.channels;
     bitrate = first.bitrateKbps;
 
-    long long pos = offset;
-    long long frameCount = 0;
-    const long long maxFrames = 100000;
-
-    while (pos + 4 <= fileSize && frameCount < maxFrames) {
-        in.seekg(pos, std::ios::beg);
-        if (!in.read(reinterpret_cast<char*>(b), 4)) break;
-        Mp3Header h{};
-        if (!parseHeader(b, h)) break;
-        pos += h.frameLengthBytes;
-        ++frameCount;
-    }
-
-    if (frameCount > 0) {
-        durationSeconds = static_cast<float>(frameCount * first.samplesPerFrame) / static_cast<float>(first.sampleRate);
+    if (bitrate > 0) {
+        long long audioBytes = fileSize - offset;
+        durationSeconds = static_cast<float>(audioBytes) * 8.0f / (static_cast<float>(bitrate) * 1000.0f);
     }
 
     return true;

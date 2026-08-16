@@ -1,7 +1,5 @@
 #pragma once
 
-#include <atomic>
-
 class Equalizer {
 public:
     struct Biquad {
@@ -23,10 +21,9 @@ public:
     };
 
 private:
-    std::atomic<float> bassDb{0.0f};
-    std::atomic<float> midDb{0.0f};
-    std::atomic<float> trebleDb{0.0f};
-
+    float bassDb = 0.0f;
+    float midDb = 0.0f;
+    float trebleDb = 0.0f;
     float sampleRate = 44100.0f;
     float bassFreq = 100.0f;
     float midFreq = 1000.0f;
@@ -43,13 +40,13 @@ public:
 
     void setSampleRate(float sr) { sampleRate = sr; }
 
-    void setBass(float db) { bassDb.store(db); }
-    void setMid(float db) { midDb.store(db); }
-    void setTreble(float db) { trebleDb.store(db); }
+    void setBass(float db) { bassDb = db; }
+    void setMid(float db) { midDb = db; }
+    void setTreble(float db) { trebleDb = db; }
 
-    float getBass() const { return bassDb.load(); }
-    float getMid() const { return midDb.load(); }
-    float getTreble() const { return trebleDb.load(); }
+    float getBass() const { return bassDb; }
+    float getMid() const { return midDb; }
+    float getTreble() const { return trebleDb; }
 
     void attach();
     void detach();

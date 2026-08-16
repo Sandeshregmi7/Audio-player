@@ -25,12 +25,12 @@ Equalizer::Biquad Equalizer::makePeaking(float freq, float gainDb) const {
 }
 
 void Equalizer::processInterleaved(float* buffer, int frames) {
-    Biquad bassL = makePeaking(bassFreq, bassDb.load());
-    Biquad midL = makePeaking(midFreq, midDb.load());
-    Biquad trebleL = makePeaking(trebleFreq, trebleDb.load());
-    Biquad bassR = makePeaking(bassFreq, bassDb.load());
-    Biquad midR = makePeaking(midFreq, midDb.load());
-    Biquad trebleR = makePeaking(trebleFreq, trebleDb.load());
+    Biquad bassL = makePeaking(bassFreq, bassDb);
+    Biquad midL = makePeaking(midFreq, midDb);
+    Biquad trebleL = makePeaking(trebleFreq, trebleDb);
+    Biquad bassR = makePeaking(bassFreq, bassDb);
+    Biquad midR = makePeaking(midFreq, midDb);
+    Biquad trebleR = makePeaking(trebleFreq, trebleDb);
 
     for (int i = 0; i < frames; i++) {
         float l = buffer[i * 2 + 0];
