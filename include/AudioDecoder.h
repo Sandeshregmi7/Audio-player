@@ -1,7 +1,6 @@
 #pragma once
 
 #include <string>
-
 enum class AudioFormat {
     Unknown,
     WAV,

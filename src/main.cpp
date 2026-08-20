@@ -12,7 +12,7 @@ int main() {
 
     GUI gui;
     gui.run(player);
-
+    
     player.shutdown();
     return 0;
 }

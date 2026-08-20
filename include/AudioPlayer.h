@@ -14,8 +14,8 @@ private:
     AudioEngine engine;
     Equalizer equalizer;
     AudioDecoder* decoder = nullptr;
-    int selectedIndex = -1;
-    bool autoAdvance = true;
+    int selectedIndex = -1;//vector is pointing to an empty file(no file conditon)
+    bool autoAdvance = true;//next file or not?
 
     bool isAudioFile(const std::string& path) const;
 

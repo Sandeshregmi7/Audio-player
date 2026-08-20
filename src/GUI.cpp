@@ -10,9 +10,9 @@
 
 namespace {
 
-const int SW = 1100;
-const int SH = 700;
-const int SIDEBAR_W = 380;
+const int SW = 1400;
+const int SH = 850;
+const int SIDEBAR_W = 480;
 
 const Color BG = {22, 22, 28, 255};
 const Color PANEL = {32, 32, 42, 255};
@@ -34,9 +34,9 @@ bool drawButton(Rectangle r, const char* text, bool enabled = true) {
     Color base = enabled ? (mouseIn(r) ? BTN_HOVER : BTN) : BTN_DISABLED;
     DrawRectangleRec(r, base);
     DrawRectangleLinesEx(r, 1, enabled ? BORDER : BTN_DISABLED);
-    int tw = MeasureText(text, 14);
+    int tw = MeasureText(text, 18);
     DrawText(text, static_cast<int>(r.x + (r.width - tw) / 2.0f),
-             static_cast<int>(r.y + (r.height - 12) / 2.0f), 14,
+             static_cast<int>(r.y + (r.height - 14) / 2.0f), 18,
              enabled ? TEXT : MUTED);
     return enabled && mouseIn(r) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
@@ -165,16 +165,16 @@ void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime
     DrawRectangleRec(side, PANEL);
     DrawRectangleLinesEx(side, 1, BORDER);
 
-    DrawText("PLAYLIST", 12, 10, 20, TEXT);
+    DrawText("PLAYLIST", 14, 12, 26, TEXT);
     DrawText(TextFormat("%d tracks", player.getPlaylist().getTrackCount()),
-             SIDEBAR_W - 100, 16, 14, MUTED);
+             SIDEBAR_W - 120, 20, 18, MUTED);
 
-    Rectangle folderBox = {10, 42, static_cast<float>(SIDEBAR_W - 20), 30};
+    Rectangle folderBox = {12, 50, static_cast<float>(SIDEBAR_W - 24), 36};
     DrawRectangleRec(folderBox, folderFocused ? SEL : TRACK);
     DrawRectangleLinesEx(folderBox, 1, BORDER);
     DrawText(fitText(folderInput.empty() ? "Type folder path..." : folderInput.c_str(),
-                     static_cast<int>(folderBox.width - 16), 14).c_str(),
-             static_cast<int>(folderBox.x) + 8, static_cast<int>(folderBox.y) + 8, 14,
+                     static_cast<int>(folderBox.width - 20), 18).c_str(),
+             static_cast<int>(folderBox.x) + 10, static_cast<int>(folderBox.y) + 9, 18,
              folderInput.empty() ? MUTED : TEXT);
 
     if (mouseIn(folderBox) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
@@ -192,14 +192,14 @@ void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime
         if (IsKeyPressed(KEY_BACKSPACE) && !folderInput.empty()) folderInput.pop_back();
     }
 
-    Rectangle loadBtn = {10, 80, static_cast<float>(SIDEBAR_W - 20), 26};
+    Rectangle loadBtn = {12, 95, static_cast<float>(SIDEBAR_W - 24), 32};
     if (drawButton(loadBtn, "Load Folder", !folderInput.empty())) {
         player.addPath(folderInput);
         folderInput.clear();
     }
 
-    Rectangle removeBtn = {10, 114, static_cast<float>((SIDEBAR_W - 30) / 2), 26};
-    Rectangle clearBtn = {removeBtn.x + removeBtn.width + 10, 114, removeBtn.width, 26};
+    Rectangle removeBtn = {12, 135, static_cast<float>((SIDEBAR_W - 36) / 2), 32};
+    Rectangle clearBtn = {removeBtn.x + removeBtn.width + 12, 135, removeBtn.width, 32};
     if (drawButton(removeBtn, "Remove", player.getSelectedIndex() >= 0)) {
         player.removeSelected();
     }
@@ -210,13 +210,13 @@ void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime
         }
     }
 
-    const int rowH = 26;
-    const int top = 148;
+    const int rowH = 32;
+    const int top = 175;
     const int bottom = SH - 8;
     const int count = static_cast<int>(player.getPlaylist().getTrackCount());
 
     float wheel = GetMouseWheelMove();
-    if (wheel != 0.0f) scroll -= wheel * 24.0f;
+    if (wheel != 0.0f) scroll -= wheel * 30.0f;
     float maxScroll = std::max(0.0f, static_cast<float>(count * rowH - (bottom - top)));
     if (scroll < 0.0f) scroll = 0.0f;
     if (scroll > maxScroll) scroll = maxScroll;
@@ -226,7 +226,7 @@ void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime
         float y = top + i * rowH - scroll;
         if (y < top - rowH || y > bottom) continue;
 
-        Rectangle row = {6, y, static_cast<float>(SIDEBAR_W - 12), static_cast<float>(rowH - 3)};
+        Rectangle row = {8, y, static_cast<float>(SIDEBAR_W - 16), static_cast<float>(rowH - 4)};
         if (i == player.getSelectedIndex()) {
             DrawRectangleRec(row, SEL);
         } else if (i == curIdx && player.getEngine().isLoaded()) {
@@ -237,14 +237,14 @@ void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime
         if (!t) continue;
 
         bool isCurrent = i == curIdx && player.getEngine().isLoaded();
-        int nameX = static_cast<int>(row.x) + (isCurrent ? 22 : 8);
-        DrawText(t->getName().c_str(), nameX, static_cast<int>(row.y) + 6, 13,
+        int nameX = static_cast<int>(row.x) + (isCurrent ? 26 : 10);
+        DrawText(t->getName().c_str(), nameX, static_cast<int>(row.y) + 7, 16,
                  isCurrent ? (Color){255, 210, 180, 255} : TEXT);
 
         if (isCurrent) {
-            Vector2 p1 = {row.x + 9, row.y + 5};
-            Vector2 p2 = {row.x + 9, row.y + row.height - 5};
-            Vector2 p3 = {row.x + 18, row.y + row.height / 2.0f};
+            Vector2 p1 = {row.x + 10, row.y + 6};
+            Vector2 p2 = {row.x + 10, row.y + row.height - 6};
+            Vector2 p3 = {row.x + 22, row.y + row.height / 2.0f};
             DrawTriangle(p1, p2, p3, player.getEngine().isPlaying() ? ACCENT : MUTED);
         }
 
@@ -265,18 +265,18 @@ void GUI::drawPlaylist(AudioPlayer& player, float& scroll, double& lastClickTime
         float contentH = static_cast<float>(count * rowH);
         float sbH = viewH * viewH / contentH;
         float sbY = top + (maxScroll > 0.0f ? scroll * (viewH - sbH) / maxScroll : 0.0f);
-        DrawRectangleRec({static_cast<float>(SIDEBAR_W - 5), sbY, 3, sbH}, MUTED);
+        DrawRectangleRec({static_cast<float>(SIDEBAR_W - 6), sbY, 4, sbH}, MUTED);
     }
 }
 
 void GUI::drawNowPlaying(AudioPlayer& player) {
-    const int x = SIDEBAR_W + 24;
+    const int x = SIDEBAR_W + 30;
     const AudioFile* cur = player.getCurrentTrack();
 
-    DrawText("NOW PLAYING", x, 16, 18, MUTED);
+    DrawText("NOW PLAYING", x, 20, 22, MUTED);
 
     if (cur) {
-        DrawText(fitText(cur->getName().c_str(), SW - x - 24, 26).c_str(), x, 44, 26, TEXT);
+        DrawText(fitText(cur->getName().c_str(), SW - x - 30, 32).c_str(), x, 52, 32, TEXT);
 
         const AudioDecoder* dec = player.getDecoder();
         if (dec) {
@@ -285,43 +285,43 @@ void GUI::drawNowPlaying(AudioPlayer& player) {
                                 dec->getSampleRate(),
                                 dec->getChannels(),
                                 dec->getDurationSeconds()),
-                     x, 80, 13, MUTED);
+                     x, 96, 16, MUTED);
         } else {
-            DrawText("Metadata not available", x, 80, 13, MUTED);
+            DrawText("Metadata not available", x, 96, 16, MUTED);
         }
-        DrawText(fitText(cur->getPath().c_str(), SW - x - 24, 13).c_str(), x, 100, 13, MUTED);
+        DrawText(fitText(cur->getPath().c_str(), SW - x - 30, 16).c_str(), x, 120, 16, MUTED);
     } else {
         DrawText("No track loaded. Type a folder path or drag & drop music here.",
-                 x, 44, 18, TEXT);
+                 x, 52, 22, TEXT);
         DrawText("Shortcuts: Space=Play/Pause  Left/Right=Prev/Next  E=Equalizer  +/-=Volume  S=Stop",
-                 x, 120, 13, MUTED);
+                 x, 148, 16, MUTED);
     }
 }
 
 void GUI::drawControls(AudioPlayer& player, bool& showEq) {
-    const int x = SIDEBAR_W + 24;
+    const int x = SIDEBAR_W + 30;
     AudioEngine& engine = player.getEngine();
     const bool loaded = engine.isLoaded();
 
     const float duration = loaded ? engine.getDuration() : 0.0f;
     const float played = loaded ? engine.getTimePlayed() : 0.0f;
 
-    DrawText("PLAYBACK", x, 150, 18, MUTED);
+    DrawText("PLAYBACK", x, 190, 22, MUTED);
 
-    Rectangle seekBar = {static_cast<float>(x), 180, 600, 10};
+    Rectangle seekBar = {static_cast<float>(x), 228, 720, 12};
     float newPlayed = drawSlider(seekBar, played, 0.0f, duration > 0.0f ? duration : 1.0f);
     if (loaded && duration > 0.0f && std::abs(newPlayed - played) > 0.001f) {
         player.seek(newPlayed);
     }
-    DrawText(formatTime(played).c_str(), x, 196, 14, TEXT);
-    DrawText(formatTime(duration).c_str(), x + 600 - 44, 196, 14, TEXT);
+    DrawText(formatTime(played).c_str(), x, 248, 18, TEXT);
+    DrawText(formatTime(duration).c_str(), x + 720 - 52, 248, 18, TEXT);
 
-    const int cy = 232;
-    Rectangle prevBtn = {static_cast<float>(x), static_cast<float>(cy), 70, 34};
-    Rectangle playBtn = {static_cast<float>(x + 80), static_cast<float>(cy), 90, 34};
-    Rectangle nextBtn = {static_cast<float>(x + 180), static_cast<float>(cy), 70, 34};
-    Rectangle stopBtn = {static_cast<float>(x + 260), static_cast<float>(cy), 70, 34};
-    Rectangle eqBtn = {static_cast<float>(x + 340), static_cast<float>(cy), 90, 34};
+    const int cy = 290;
+    Rectangle prevBtn = {static_cast<float>(x), static_cast<float>(cy), 80, 38};
+    Rectangle playBtn = {static_cast<float>(x + 90), static_cast<float>(cy), 100, 38};
+    Rectangle nextBtn = {static_cast<float>(x + 200), static_cast<float>(cy), 80, 38};
+    Rectangle stopBtn = {static_cast<float>(x + 290), static_cast<float>(cy), 80, 38};
+    Rectangle eqBtn = {static_cast<float>(x + 380), static_cast<float>(cy), 100, 38};
 
     if (drawButton(prevBtn, "Prev", loaded)) player.previousTrack();
     if (drawButton(playBtn, engine.isPlaying() ? "Pause" : "Play", loaded)) player.togglePlayPause();
@@ -329,21 +329,21 @@ void GUI::drawControls(AudioPlayer& player, bool& showEq) {
     if (drawButton(stopBtn, "Stop", loaded)) player.stop();
     if (drawButton(eqBtn, showEq ? "EQ: On" : "EQ: Off")) showEq = !showEq;
 
-    const int vy = 292;
-    DrawText("Volume", x, vy, 14, TEXT);
-    float vol = drawSlider({static_cast<float>(x + 70), static_cast<float>(vy + 4), 240, 8},
+    const int vy = 352;
+    DrawText("Volume", x, vy, 18, TEXT);
+    float vol = drawSlider({static_cast<float>(x + 80), static_cast<float>(vy + 5), 280, 10},
                            player.getVolume(), 0.0f, 1.0f);
     player.setVolume(vol);
     DrawText(TextFormat("%d%%", static_cast<int>(player.getVolume() * 100.0f)),
-             x + 330, vy, 14, MUTED);
+             x + 380, vy, 18, MUTED);
 
     if (showEq) {
-        int eqY = 360;
-        DrawText("EQUALIZER", x, eqY, 18, MUTED);
-        eqY += 30;
+        int eqY = 430;
+        DrawText("EQUALIZER", x, eqY, 22, MUTED);
+        eqY += 36;
 
-        const float bandW = 64.0f;
-        const float bandH = 150.0f;
+        const float bandW = 72.0f;
+        const float bandH = 180.0f;
         const char* names[3] = { "Bass", "Mid", "Treble" };
         float values[3] = {
             player.getEqualizer().getBass(),
@@ -352,11 +352,11 @@ void GUI::drawControls(AudioPlayer& player, bool& showEq) {
         };
 
         for (int i = 0; i < 3; i++) {
-            Rectangle r = {static_cast<float>(x + i * 88), static_cast<float>(eqY), bandW, bandH};
+            Rectangle r = {static_cast<float>(x + i * 100), static_cast<float>(eqY), bandW, bandH};
             values[i] = drawVSlider(r, values[i], -12.0f, 12.0f);
             DrawText(TextFormat("%+.1f", values[i]),
-                     static_cast<int>(r.x + 6), eqY + static_cast<int>(bandH) + 8, 12, TEXT);
-            DrawText(names[i], static_cast<int>(r.x + 18), eqY + static_cast<int>(bandH) + 26, 13, MUTED);
+                     static_cast<int>(r.x + 8), eqY + static_cast<int>(bandH) + 10, 16, TEXT);
+            DrawText(names[i], static_cast<int>(r.x + 20), eqY + static_cast<int>(bandH) + 32, 17, MUTED);
         }
 
         player.setBass(values[0]);
